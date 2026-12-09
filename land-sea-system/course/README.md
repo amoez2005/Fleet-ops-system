@@ -46,3 +46,7 @@ Each run creates a fresh fictional client, truck, job, service and invoice. It k
 **Stop:** Ctrl+C in the web server terminal; then `powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\course-db.ps1 -Stop`. To restart, rerun the helper without `-Stop`, then the three hostname/port/server lines. Stop the web server before rebuilding on Windows to avoid a locked standalone directory. To uninstall, stop both processes and remove only this disposable checkout in File Explorer. That permanently removes its local fictional database; export it first if needed. No Windows service was installed or changed.
 
 **Scope:** tests cover the lecturer workflow, not every retained module. External hosting, mobile devices, concurrency/load, backups and production security certification are not verified. Rotate any production credential shared outside its secret store.
+
+## Submitted evidence
+
+Open [the 23-page Word report](FleetOps_Course_Project.docx), [the exported invoice](evidence/invoice.pdf) or [the verification record](verification.md). For optional report regeneration, supply the original course template: from the application folder run `npm.cmd install --prefix .course-local/report @viz-js/viz @resvg/resvg-js`, `node course/figures.mjs`, then `python course/make_report.py "path/to/project_template (2).docx"` with python-docx and Pillow installed. Update the contents field in Word, save and close, then run `python course/finalize_report.py` to remove editor identity. Report generation is not required for running FleetOps.
