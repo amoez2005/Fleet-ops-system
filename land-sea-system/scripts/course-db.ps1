@@ -33,6 +33,13 @@ function Test-CoursePort {
     $tcp = [Net.Sockets.TcpClient]::new()
     try { $tcp.Connect('127.0.0.1', $port); return $true } catch { return $false } finally { $tcp.Dispose() }
 }
+function Clear-Bootstrap {
+    # The listener can open before MySQL releases its startup SQL file on Windows.
+    for ($i=0; $i -lt 120 -and (Test-Path -LiteralPath $initFile); $i++) {
+        try { Remove-Item -LiteralPath $initFile; return } catch [System.IO.IOException] { Start-Sleep -Milliseconds 500 }
+    }
+    if (Test-Path -LiteralPath $initFile) { throw 'MySQL has not finished consuming its bootstrap file.' }
+}
 if (!(Test-Path -LiteralPath $data)) {
     if (Test-Path -LiteralPath $envFile) { throw 'An existing .env is present. Use a fresh checkout for this private demo.' }
     if (Test-CoursePort) { throw "Port $port is already occupied." }
@@ -55,7 +62,7 @@ if (!(Test-Path -LiteralPath $data)) {
 if (Test-Path -LiteralPath $pidFile) {
     $process = Get-Process -Id (Get-Content -LiteralPath $pidFile -First 1) -ErrorAction SilentlyContinue
     if ($process -and $process.ProcessName -eq 'mysqld' -and (Test-CoursePort)) {
-        if (Test-Path -LiteralPath $initFile) { Remove-Item -LiteralPath $initFile }
+        Clear-Bootstrap
         Write-Output "Course MySQL is running on localhost:$port."; return
     }
 }
@@ -65,7 +72,7 @@ $serverProcess = Start-Process -FilePath $server -ArgumentList $serverArgs -Wind
 for ($attempt = 0; $attempt -lt 90; $attempt++) {
     if ($serverProcess.HasExited) { throw "Course MySQL exited. See the .err file under $data." }
     if ((Test-Path -LiteralPath $pidFile) -and (Test-CoursePort)) {
-        if (Test-Path -LiteralPath $initFile) { Remove-Item -LiteralPath $initFile }
+        Clear-Bootstrap
         Write-Output "Course MySQL is ready on localhost:$port. Run npm.cmd run db:setup."
         return
     }
