@@ -144,6 +144,8 @@ export async function PUT(req: Request) {
     const assignment = await db.assignment.update({
       where: {
         id,
+        // A billed job cannot move away from the customer on its invoice.
+        OR: [{ clientId: validation.clientId }, { invoiceLinks: { none: {} } }],
       },
       data: {
         title: validation.title || null,
@@ -166,7 +168,13 @@ export async function PUT(req: Request) {
     });
 
     return NextResponse.json(assignment);
-  } catch {
+  } catch (error) {
+    if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2025") {
+      return NextResponse.json(
+        { error: "The assignment changed or is already invoiced for another client." },
+        { status: 409 }
+      );
+    }
     return NextResponse.json(
       { error: "Failed to update assignment." },
       { status: 500 }

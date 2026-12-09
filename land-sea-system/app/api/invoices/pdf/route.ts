@@ -128,9 +128,9 @@ export async function GET(req: Request) {
   doc.line(margin, y, pageWidth - margin, y);
   y += 8;
 
-  addKeyValue("Subtotal", invoice.subtotal.toString());
-  addKeyValue("Tax Amount", invoice.taxAmount.toString());
-  addKeyValue("Total Amount", invoice.totalAmount.toString());
+  addKeyValue("Subtotal", invoice.subtotal.toFixed(2));
+  addKeyValue("Tax Amount", invoice.taxAmount.toFixed(2));
+  addKeyValue("Total Amount", invoice.totalAmount.toFixed(2));
 
   const fileName = `${invoice.invoiceNo.replace(/[^a-zA-Z0-9-_]/g, "_")}.pdf`;
   const pdfBuffer = doc.output("arraybuffer");

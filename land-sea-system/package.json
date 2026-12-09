@@ -8,6 +8,8 @@
     "postbuild": "node scripts/prepare-standalone.mjs",
     "start": "node .next/standalone/server.js",
     "lint": "eslint",
+    "typecheck": "next typegen && tsc --noEmit",
+    "db:setup": "prisma migrate deploy && tsx prisma/seed.ts",
     "seed:bulk": "tsx prisma/load-test-data.ts",
     "postinstall": "prisma generate"
   },

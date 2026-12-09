@@ -20,6 +20,10 @@ Fleet Ops System is a Next.js business management application for handling:
 
 ## Local Setup
 
+For the VIKO lecturer demonstration, follow [the tested Windows runbook](course/README.md).
+It creates a separate local MySQL instance, seeds fictional users, and verifies the entire
+workflow through the production application. Do not use the demonstration seed on a live database.
+
 1. Install dependencies:
 
 ```bash
@@ -32,9 +36,10 @@ npm install
 copy .env.example .env
 ```
 
-3. Run the app:
+3. Apply the migrations to your **local development database**, seed demo records, and run the app:
 
 ```bash
+npm run db:setup
 npm run dev
 ```
 

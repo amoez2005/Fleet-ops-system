@@ -63,7 +63,7 @@ export default function LoginForm({
           id="email"
           name="email"
           type="email"
-          defaultValue="admin@landsea.local"
+          autoComplete="username"
           required
           style={inputStyle}
         />
@@ -77,7 +77,7 @@ export default function LoginForm({
           id="password"
           name="password"
           type="password"
-          defaultValue="Admin12345!"
+          autoComplete="current-password"
           required
           style={inputStyle}
         />

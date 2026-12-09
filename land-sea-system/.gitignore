@@ -12,6 +12,9 @@
 
 # testing
 /coverage
+/.course-local/
+/course/__pycache__/
+/course/~$*.docx
 
 # next.js
 /.next/
